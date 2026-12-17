@@ -1,10 +1,11 @@
 class UnboundDoh < Formula
   desc "Caching DNS resolver with DNS-over-HTTPS forwarding and AdGuard filter lists"
   homepage "https://github.com/dimazigel/unbound-doh"
-  url "https://github.com/dimazigel/unbound-doh/archive/9ce01995a7903d16718f48e7fb9a1716122fcd01.tar.gz"
+  url "https://github.com/dimazigel/unbound-doh/archive/d11abf4045812508114d26a2338ed4b3747b9b7b.tar.gz"
   version "1.26.4"
-  sha256 "d795df9212186e967b72ad98057161f76d5afeb8c96020ff7c29c5ddaee22778"
+  sha256 "4a5a0b6993f1bf35b10f52dc63b94f734a5b05f2a3b1545c89c135fded211fab"
   license "BSD-3-Clause"
+  revision 1
 
   # Pinned to one commit of the fork's doh-adblock-native branch (Unbound
   # with forward-https-upstream and the adblock: clause); bump url and sha256
@@ -68,6 +69,10 @@ class UnboundDoh < Formula
         # again soon after the network is back, instead of after up to
         # infra-host-ttl (15 minutes).
         infra-keep-probing: yes
+        # Refresh the names in use shortly before they expire (off by default;
+        # see cache-refresh in the unbound.conf man page):
+        # cache-refresh: yes
+        # cache-refresh-file: "#{data_dir}/cache-refresh.txt"
 
         # privacy and hardening
         qname-minimisation: yes
