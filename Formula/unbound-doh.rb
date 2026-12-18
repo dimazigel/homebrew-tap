@@ -1,11 +1,11 @@
 class UnboundDoh < Formula
   desc "Caching DNS resolver with DNS-over-HTTPS forwarding and AdGuard filter lists"
   homepage "https://github.com/dimazigel/unbound-doh"
-  url "https://github.com/dimazigel/unbound-doh/archive/d11abf4045812508114d26a2338ed4b3747b9b7b.tar.gz"
+  url "https://github.com/dimazigel/unbound-doh/archive/19b2c0650c85ab77f777f139a904165efb79cecb.tar.gz"
   version "1.26.4"
-  sha256 "4a5a0b6993f1bf35b10f52dc63b94f734a5b05f2a3b1545c89c135fded211fab"
+  sha256 "160b42760e05e8beb48fdba421edb64255d770c7c03104af723a13e6a8fb1335"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   # Pinned to one commit of the fork's doh-adblock-native branch (Unbound
   # with forward-https-upstream and the adblock: clause); bump url and sha256
@@ -236,7 +236,12 @@ class UnboundDoh < Formula
         #{opt_sbin}/unbound-control status
 
       There is no fallback to plain DNS. On a network with a login page,
-      switch the system DNS back (networksetup ... empty) to log in.
+      switch the system DNS back (networksetup ... empty) to log in, or
+      turn on cafe mode for a few minutes: names that are not cached go to
+      the network's own DNS server, cached names are still answered:
+        #{opt_sbin}/unbound-control captive 300 <the network's DNS server>
+      and once logged in:
+        #{opt_sbin}/unbound-control captive off
       The unbound formula from homebrew-core uses the same config file and
       port 53: do not run both services.
 
