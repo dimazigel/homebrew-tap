@@ -1,11 +1,11 @@
 class UnboundDoh < Formula
   desc "Caching DNS resolver with DNS-over-HTTPS forwarding and AdGuard filter lists"
   homepage "https://github.com/dimazigel/unbound-doh"
-  url "https://github.com/dimazigel/unbound-doh/archive/ac149657ad29b2c04d94823f0b7c6542737a0eda.tar.gz"
+  url "https://github.com/dimazigel/unbound-doh/archive/3ae27db8c74a0dc911ea548b26e29e322873e79d.tar.gz"
   version "1.26.4"
-  sha256 "e78a220a1d808ff43455f12479835f521ec8c26b52165a3abd9a2a69707c4a0b"
+  sha256 "9465f617a1e8833989ef9671c32a2783ce3e4f7ceca9c6b19d213dac471e4e12"
   license "BSD-3-Clause"
-  revision 3
+  revision 4
 
   # Pinned to one commit of the fork's doh-adblock-native branch (Unbound
   # with forward-https-upstream and the adblock: clause); bump url and sha256
